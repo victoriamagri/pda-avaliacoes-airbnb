@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PDA Premium e Planejamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--azul:#0055FF;--navy:#080E32;--coral:#FC6058;--fundo:#F5F7FB;--card:#FFFFFF;--borda:#E3E8F2;--texto:#1D2340;--suave:#5B6380;--azul-claro:#EAF1FF}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:15px/1.6 Inter,system-ui,sans-serif}
+header{background:var(--navy);color:#fff;padding:40px 16px 32px}
+header .in,main{max-width:1040px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:28px;line-height:1.25}
+header p{margin:0;color:#C9D2F0;font-size:14px}
+header .tag{display:inline-block;background:var(--azul);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.abas{background:var(--navy);padding:0 16px}
+.abas .in{max-width:1040px;margin:0 auto;display:flex;gap:4px;overflow-x:auto}
+.abas a{padding:10px 16px;color:#C9D2F0;text-decoration:none;font-size:13px;font-weight:600;border-radius:8px 8px 0 0;white-space:nowrap}
+.abas a.ativa{background:var(--fundo);color:var(--navy)}
+nav{background:#fff;border-bottom:1px solid var(--borda);position:sticky;top:0;z-index:5;overflow-x:auto;white-space:nowrap}
+nav .in{max-width:1040px;margin:0 auto;padding:0 16px}
+nav a{display:inline-block;padding:12px 10px;color:var(--suave);text-decoration:none;font-size:13px;font-weight:600}
+nav a:hover{color:var(--azul)}
+main{padding:24px 16px 64px}
+section{background:var(--card);border:1px solid var(--borda);border-radius:12px;padding:24px;margin-bottom:20px}
+h2{margin:0 0 12px;font-size:20px;color:var(--navy);border-left:4px solid var(--azul);padding-left:10px}
+h3{margin:18px 0 8px;font-size:16px;color:var(--navy)}
+p{margin:0 0 12px}
+.lead{font-size:16px;color:var(--navy)}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin-bottom:6px}
+.tw{overflow-x:auto;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--azul-claro);color:var(--navy);text-align:left;padding:9px 10px;font-weight:600}
+td{padding:9px 10px;border-top:1px solid var(--borda);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+code{background:#F0F2F7;border-radius:4px;padding:1px 5px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 16px}
+.kpi{border:1px solid var(--borda);border-radius:10px;padding:14px}
+.kpi b{display:block;font-size:24px;color:var(--navy)}
+.kpi span{font-size:12.5px;color:var(--suave)}
+.kpi.alerta{border-color:var(--coral);background:#FFF4F3}
+.kpi.alerta b{color:var(--coral)}
+.nota{font-size:13px;color:var(--suave)}
+.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.st.verde{background:#E6F6EC;color:#13723A}
+.st.amarelo{background:#FFF5DB;color:#8A5A00}
+.st.vermelho{background:#FFE9E7;color:#B4271E}
+.st.cinza{background:#EEF0F5;color:var(--suave)}
+.box{border-left:4px solid var(--coral);background:#FFF8F7;padding:12px 14px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.box.azul{border-color:var(--azul);background:var(--azul-claro)}
+.ciclo{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 14px;counter-reset:passo}
+.ciclo div{border:1px solid var(--borda);border-radius:10px;padding:12px;font-size:13.5px;position:relative}
+.ciclo div b{display:block;color:var(--navy);margin-bottom:4px}
+.ciclo div::before{counter-increment:passo;content:counter(passo);position:absolute;top:10px;right:12px;font-weight:700;color:var(--azul)}
+.check li{list-style:none;margin-left:-22px}
+.check li::before{content:"☐ ";color:var(--azul)}
+footer{text-align:center;color:var(--suave);font-size:12px;padding:0 16px 32px}
+</style>
+</head>
+<body>
+<header><div class="in">
+<span class="tag">Planejamento · para alinhar com a Rayanne</span>
+<h1>PDA de Avaliações Airbnb — franquias premium e planejamento</h1>
+<p>03/11/2026 · Victoria Magri, Qualidade de Operação (Backoffice)</p>
+</div></header>
+<div class="abas"><div class="in">
+<a href="./">Proposta operacional (28/10)</a>
+<a href="premium.html" class="ativa">Premium e planejamento (03/11)</a>
+</div></div>
+<nav><div class="in">
+<a href="#resumo">Resumo</a><a href="#criterio">Critério premium</a><a href="#painel">Painel das premium</a><a href="#meta">Meta 4,82</a><a href="#monitoramento">Monitoramento</a><a href="#ciclo">Ciclo e rotina</a><a href="#cronograma">Cronograma</a><a href="#validar">A validar</a>
+</div></nav>
+<main>
+
+<section id="resumo">
+<h2>Resumo</h2>
+<p class="lead">O PDA não precisa de ferramenta nova para começar: precisa juntar o que já existe num ciclo com rotina clara e olhar primeiro para as franquias que mais pesam na nota. Esta aba fecha o critério das franquias premium, traz os números delas hoje e organiza o planejamento até a estrutura ficar pronta.</p>
+<p>O que ficou combinado na reunião com a Rayanne e entra aqui:</p>
+<ul>
+<li><b>Meta de 4,82 com piso interno de 4,80.</b> A margem de 0,02 existe porque um deslize abaixo de 4,80 desfaz o trabalho todo.</li>
+<li><b>Estruturar antes de cobrar.</b> Já existe processo e ferramenta, mas está tudo solto; primeiro a gente liga as peças, depois mede e cobra.</li>
+<li><b>Criar o monitoramento</b> como primeira entrega concreta (a Rayanne colocou para amanhã, 04/11, e não para sexta).</li>
+<li><b>Reaproveitar quase tudo</b> que a área já tem; o trabalho é ligar as peças num ciclo e destravar o que está parado.</li>
+<li><b>IA × time</b>: a IA lê e cruza tudo; o time decide e conversa com a franquia. Por ser uma subárea nova, diferente de ocorrências e multas, avaliação pode nascer quase toda automatizada.</li>
+<li><b>Premium pelo tamanho da franquia</b>: entram as franquias Master e Grandes e as franquias que operam os prédios Spot e o Vistas.</li>
+</ul>
+<div class="kpis">
+<div class="kpi"><b>16</b><span>franquias premium: 3 Master, 7 Grandes e 6 que operam Spot ou Vistas</span></div>
+<div class="kpi alerta"><b>4,78</b><span>nota Airbnb das premium no trimestre (1640 avaliações), abaixo do piso de 4,80</span></div>
+<div class="kpi alerta"><b>6 de 16</b><span>franquias premium abaixo de 4,80; 6 já estão em 4,82 ou mais</span></div>
+<div class="kpi alerta"><b>10,5%</b><span>dos check-outs de 01 a 24/10 das premium tiveram pedido de avaliação (453 de 4331)</span></div>
+</div>
+<p class="nota">Notas: avaliações do Airbnb com check-out de 01/10 a 02/11 (trimestre até hoje), Nekt <code>reviews_comentarios</code>, ligadas à franquia atual de cada imóvel pelo Sapron. Pedido de avaliação: check-outs concluídos de 01 a 24/10 (D−10) com <code>review_requested_at</code> preenchido no Sapron. Só imóveis ativos hoje.</p>
+</section>
+
+<section id="criterio">
+<h2>Critério das franquias premium</h2>
+<p class="lead">Premium é a franquia, definida pelo tamanho da carteira: quantos imóveis ativos ela tem. O Spot e o Vistas entram pelo prédio, mas quem entra na lista é a franquia que opera o prédio, uma vez só.</p>
+<div class="tw"><table>
+<tr><th>Faixa</th><th>Regra</th><th>De onde vem</th><th class="num">Hoje</th></tr>
+<tr><td><b>Master</b></td><td>Mais de 100 imóveis ativos</td><td>KPI 2509 do kpi-system (Backoffice OPS), a partir do Sapron</td><td class="num">3 franquias (166, 147 e 123 imóveis)</td></tr>
+<tr><td><b>Grande</b></td><td>De 61 a 100 imóveis ativos</td><td>KPI 2508 do kpi-system, a partir do Sapron</td><td class="num">7 franquias (média de 73 imóveis)</td></tr>
+<tr><td><b>Spot</b></td><td>Franquia que opera um prédio Spot da Seazone, qualquer que seja o tamanho dela</td><td>Sapron, condomínio dos imóveis</td><td class="num">6 franquias (a Penha Spot já é Master)</td></tr>
+<tr><td><b>Vistas</b></td><td>Franquia que opera o Vistas de Anitá</td><td>Sapron, condomínio dos imóveis</td><td class="num">1 franquia</td></tr>
+</table></div>
+<p>Pelo imóvel e pela franquia: no painel, a franquia aparece com a nota da carteira inteira e, quando opera Spot ou Vistas, também com a nota só do prédio. Assim dá para saber se o problema está no prédio ou no resto da operação.</p>
+<p class="nota">A operação própria da Seazone (98 imóveis) teria tamanho de Grande, mas não é franquia e não entra na lista; ver o quadro no fim do painel.</p>
+</section>
+
+<section id="painel">
+<h2>Painel das premium — trimestre até hoje</h2>
+<p class="lead">As 16 franquias premium somam 1640 avaliações no trimestre com nota 4,78; para levar o grupo a 4,82 faltam cerca de 338 notas 5 sem nenhuma nota baixa nova. O ponto mais fácil de mexer é o pedido de avaliação: 10 das 16 pediram avaliação em menos de 1% dos check-outs.</p>
+<div class="kpis">
+<div class="kpi"><b>4,81</b><span>Master: 628 avaliações · pedido em 15% dos check-outs</span></div>
+<div class="kpi"><b>4,73</b><span>Grandes: 765 avaliações · pedido em 9% dos check-outs</span></div>
+<div class="kpi"><b>4,89</b><span>Spot e Vistas: 247 avaliações · pedido em 3% dos check-outs</span></div>
+<div class="kpi"><b>4,84</b><span>só os prédios Spot e Vistas: 233 imóveis, 326 avaliações</span></div>
+</div>
+<div class="tw"><table>
+<tr><th>Franquia</th><th>Faixa</th><th class="num">Imóveis ativos</th><th>Prédio</th><th class="num">Avaliações</th><th class="num">Nota</th><th class="num">Até 3</th><th class="num">Pedido</th><th class="num">Notas 5 p/ 4,82</th><th>Situação</th></tr>
+<tr><td><b>Katia Leite do Nascimento Emmel</b></td><td>Master</td><td class='num'>123</td><td>—</td><td class='num'>156</td><td class='num'>4,79</td><td class='num'>9</td><td class='num'>57%</td><td class='num'>22</td><td><span class="st vermelho">abaixo do piso</span></td></tr>
+<tr><td><b>Camila Moura Lacerda</b></td><td>Master</td><td class='num'>147</td><td>—</td><td class='num'>195</td><td class='num'>4,81</td><td class='num'>8</td><td class='num'>0%</td><td class='num'>11</td><td><span class="st amarelo">no piso</span></td></tr>
+<tr><td><b>Ana Paula Friedrich de Oliveira</b></td><td>Master</td><td class='num'>166</td><td>Penha Spot<br><span class='nota'>68 imóveis · nota 4,76 · 9 até 3</span></td><td class='num'>277</td><td class='num'>4,81</td><td class='num'>13</td><td class='num'>0%</td><td class='num'>12</td><td><span class="st amarelo">no piso</span></td></tr>
+<tr><td><b>IAM Consultoria</b></td><td>Grande</td><td class='num'>70</td><td>—</td><td class='num'>104</td><td class='num'>4,52</td><td class='num'>13</td><td class='num'>0%</td><td class='num'>174</td><td><span class="st vermelho">abaixo do piso</span></td></tr>
+<tr><td><b>Andreia Real da Rosa</b></td><td>Grande</td><td class='num'>61</td><td>—</td><td class='num'>56</td><td class='num'>4,57</td><td class='num'>5</td><td class='num'>0%</td><td class='num'>78</td><td><span class="st vermelho">abaixo do piso</span></td></tr>
+<tr><td><b>Neli Schuatz</b></td><td>Grande</td><td class='num'>61</td><td>—</td><td class='num'>109</td><td class='num'>4,67</td><td class='num'>10</td><td class='num'>0%</td><td class='num'>92</td><td><span class="st vermelho">abaixo do piso</span></td></tr>
+<tr><td><b>Roberta de Freitas Costa</b></td><td>Grande</td><td class='num'>86</td><td>—</td><td class='num'>147</td><td class='num'>4,76</td><td class='num'>7</td><td class='num'>8%</td><td class='num'>48</td><td><span class="st vermelho">abaixo do piso</span></td></tr>
+<tr><td><b>Wolnei Roberto Ramos</b></td><td>Grande</td><td class='num'>71</td><td>—</td><td class='num'>159</td><td class='num'>4,77</td><td class='num'>5</td><td class='num'>0%</td><td class='num'>47</td><td><span class="st vermelho">abaixo do piso</span></td></tr>
+<tr><td><b>Ana Lúcia Gasparello Cruz</b></td><td>Grande</td><td class='num'>72</td><td>—</td><td class='num'>77</td><td class='num'>4,81</td><td class='num'>4</td><td class='num'>51%</td><td class='num'>7</td><td><span class="st amarelo">no piso</span></td></tr>
+<tr><td><b>Agatha de Assis Souza Gloria</b></td><td>Grande</td><td class='num'>89</td><td>—</td><td class='num'>113</td><td class='num'>4,89</td><td class='num'>2</td><td class='num'>7%</td><td class='num'>—</td><td><span class="st verde">na meta</span></td></tr>
+<tr><td><b>Silvia Regina Costa Silva</b></td><td>Spot</td><td class='num'>40</td><td>Jurerê Spot e Spot 215<br><span class='nota'>31 imóveis · nota 4,89 · 1 até 3</span></td><td class='num'>45</td><td class='num'>4,82</td><td class='num'>1</td><td class='num'>0%</td><td class='num'>—</td><td><span class="st verde">na meta</span></td></tr>
+<tr><td><b>Sônia Maria Gervásio Sales</b></td><td>Spot</td><td class='num'>41</td><td>Lagoa Spot<br><span class='nota'>18 imóveis · nota 4,84 · 2 até 3</span></td><td class='num'>78</td><td class='num'>4,87</td><td class='num'>2</td><td class='num'>1%</td><td class='num'>—</td><td><span class="st verde">na meta</span></td></tr>
+<tr><td><b>Jeferson Luis Fernandes</b></td><td>Spot</td><td class='num'>50</td><td>Rosa Spot<br><span class='nota'>33 imóveis · nota 4,93 · 1 até 3</span></td><td class='num'>52</td><td class='num'>4,92</td><td class='num'>1</td><td class='num'>0%</td><td class='num'>—</td><td><span class="st verde">na meta</span></td></tr>
+<tr><td><b>Jhenyffer Paola Ramos da Silva</b></td><td>Spot</td><td class='num'>38</td><td>Urubici Spot<br><span class='nota'>30 imóveis · nota 4,96 · 0 até 3</span></td><td class='num'>38</td><td class='num'>4,97</td><td class='num'>0</td><td class='num'>0%</td><td class='num'>—</td><td><span class="st verde">na meta</span></td></tr>
+<tr><td><b>Mariana de Godoy Umpierre</b></td><td>Spot</td><td class='num'>9</td><td>Rosa Sul Spot<br><span class='nota'>9 imóveis · nota — · 0 até 3</span></td><td class='num'>0</td><td class='num'>—</td><td class='num'>0</td><td class='num'>—</td><td class='num'>—</td><td><span class="st cinza">sem avaliação</span></td></tr>
+<tr><td><b>Vistas Gestão Rural</b></td><td>Vistas</td><td class='num'>44</td><td>Vistas de Anitá<br><span class='nota'>44 imóveis · nota 4,91 · 0 até 3</span></td><td class='num'>34</td><td class='num'>4,91</td><td class='num'>0</td><td class='num'>11%</td><td class='num'>—</td><td><span class="st verde">na meta</span></td></tr>
+</table></div>
+<p class="nota">Ordem: faixa, e dentro dela da menor para a maior nota. Legenda: <span class="st verde">na meta</span> 4,82 ou mais · <span class="st amarelo">no piso</span> de 4,80 a 4,81 · <span class="st vermelho">abaixo do piso</span> menos de 4,80. "Notas 5 p/ 4,82" é quantas avaliações 5 seguidas a franquia precisaria, sem nenhuma nota menor, para chegar a 4,82. A Sônia Maria Gervásio Sales divide a franquia com a Caroline Sorondo Vaghetti; só entra a carteira da Sônia, que opera o Lagoa Spot. A da Caroline tem 50 imóveis ativos e não é premium.</p>
+<p>Franquias premium com pedido de avaliação abaixo de 1%: Camila Moura Lacerda, Ana Paula Friedrich de Oliveira, IAM Consultoria, Andreia Real da Rosa, Neli Schuatz, Wolnei Roberto Ramos, Silvia Regina Costa Silva, Sônia Maria Gervásio Sales, Jeferson Luis Fernandes, Jhenyffer Paola Ramos da Silva.</p>
+<div class="box"><b>O que mais chama atenção:</b> a franquia da Ana Paula Friedrich de Oliveira é a maior da rede e tem o maior prédio (Penha Spot, 68 imóveis). O prédio está abaixo do piso enquanto o resto da carteira dela está na meta, e não houve nenhum pedido de avaliação em outubro.</div>
+<div class="box"><b>Fora da lista, mas pesando na nota:</b> a operação própria da Seazone tem nota 4,39 em 137 avaliações e 20 notas até 3 no trimestre, e nenhum pedido de avaliação registrado no Sapron. Não é franquia, então não entra na reunião, mas precisa de um dono no PDA.</div>
+</section>
+
+<section id="meta">
+<h2>Meta: 4,82 com piso de 4,80</h2>
+<p class="lead">A meta passa de 4,80 para 4,82. O 4,80 continua existindo, mas como piso interno: é a linha que não pode ser cruzada, e a margem de 0,02 serve para absorver um mês ruim sem perder o resultado.</p>
+<div class="tw"><table>
+<tr><th>Onde a meta aparece</th><th>Antes (28/10)</th><th>Agora</th></tr>
+<tr><td>Nota Airbnb no trimestre</td><td>Meta 4,80</td><td>Meta 4,82 · piso 4,80</td></tr>
+<tr><td>Situação de cada franquia premium</td><td>—</td><td>Na meta (4,82 ou mais), no piso (4,80 a 4,81), abaixo do piso (menos de 4,80)</td></tr>
+<tr><td>KPI 550 no kpi-system (nota trimestre)</td><td>Meta 4,80</td><td>Trocar para 4,82 depois do ok da Rayanne</td></tr>
+<tr><td>Nota dos últimos 7 dias (KPI 549)</td><td>Meta 4,75</td><td>Manter ou subir: a definir com a Rayanne</td></tr>
+</table></div>
+<p>A nota geral do Airbnb no trimestre era 4,77 em 28/10 (aba da proposta), e as premium estão em 4,78: estão na mesma faixa da base e ainda não puxam a nota para cima.</p>
+</section>
+
+<section id="monitoramento">
+<h2>Monitoramento (primeira entrega)</h2>
+<p class="lead">O monitoramento é o que transforma as peças soltas num ciclo: ele lê tudo sozinho, cruza com a lista de premium e só chama a pessoa quando há algo para decidir.</p>
+<div class="tw"><table>
+<tr><th>O que monitora</th><th>Gatilho do alerta</th><th>Frequência</th><th>Vai para</th></tr>
+<tr><td>Nota baixa em franquia premium</td><td>Qualquer nota até 3 em imóvel de franquia premium (até 4 nos prédios Spot e Vistas)</td><td>Diária</td><td>Triagem do dia, com prioridade</td></tr>
+<tr><td>Nota da franquia premium</td><td>Média do trimestre abaixo de 4,80, ou queda de 0,03 ou mais em relação à semana anterior</td><td>Semanal</td><td>Pauta da reunião ou contato com a franquia</td></tr>
+<tr><td>Pedido de avaliação</td><td>Franquia premium com menos de 30% dos check-outs de D−10 com pedido</td><td>Semanal (sexta)</td><td>Mensagem à franquia, rascunhada pelo agente</td></tr>
+<tr><td>Reincidência</td><td>Mesmo imóvel com 2 notas até 3 do mesmo tema em 30 dias</td><td>Semanal</td><td>Pauta mensal e, se for falha da franquia, ocorrência</td></tr>
+<tr><td>Card parado</td><td>Manutenção aberta a partir de comentário há mais de 7 dias</td><td>Semanal (segunda)</td><td>Cobrança da franquia</td></tr>
+</table></div>
+<p class="nota">Os limites (30% de pedido, queda de 0,03, 7 dias) são proposta para validar; o de 30% é ponto de partida, já que hoje as premium estão em 10,5%.</p>
+<p>Como montar sem ferramenta nova:</p>
+<ol>
+<li><b>Lista de premium</b> gerada do Sapron toda segunda-feira (imóveis ativos por franquia e condomínio), para que a franquia que passar de 60 imóveis entre sozinha.</li>
+<li><b>Leitura das notas</b> pela mesma base da <code>/notas-avaliacao</code> (Nekt), filtrada pela lista.</li>
+<li><b>Pedido de avaliação</b> pela mesma conta de D−10 que já existe na <code>/notas-avaliacao</code>, aberta por franquia premium.</li>
+<li><b>Saída</b>: uma página HTML por semana com os alertas, no mesmo modelo desta, e a lista do dia junto com a triagem.</li>
+</ol>
+</section>
+
+<section id="ciclo">
+<h2>Ciclo e rotina</h2>
+<p class="lead">O ciclo liga o que já existe numa ordem só: o comentário entra, é triado, vira ação, a ação é conferida, e o que repete vai para a reunião da franquia.</p>
+<div class="ciclo">
+<div><b>Captar</b>Avaliações do dia entram pela Nekt</div>
+<div><b>Priorizar</b>Monitoramento marca o que é premium</div>
+<div><b>Triar</b><code>/triagem-comentarios-negativos</code> dá o parecer</div>
+<div><b>Agir</b>Manutenção, ocorrência, anúncio ou contestação</div>
+<div><b>Conferir</b>Card concluído em 7 dias?</div>
+<div><b>Pautar</b>Reincidência vai para a reunião mensal</div>
+</div>
+<div class="tw"><table>
+<tr><th>Quando</th><th>O que</th><th>IA</th><th>Time</th></tr>
+<tr><td>Todo dia</td><td>Notas, triagem dos detratores (premium primeiro) e contestações</td><td>Lê, cruza, dá parecer e envia o aprovado</td><td>Aprova o parecer</td></tr>
+<tr><td>Segunda</td><td>Lista de premium atualizada e cards parados há mais de 7 dias</td><td>Gera a lista</td><td>Cobra franquia ou área</td></tr>
+<tr><td>Sexta</td><td>Pedido de avaliação por franquia premium e alertas da semana</td><td>Gera a página e rascunha as mensagens</td><td>Envia as mensagens</td></tr>
+<tr><td>1ª semana do mês</td><td>Painel de cada franquia premium e reunião mensal</td><td>Monta o painel</td><td>Conduz a reunião e registra os combinados</td></tr>
+<tr><td>Fim do mês</td><td>Fechamento: nota contra 4,82, o que melhorou, o que repetiu</td><td>Consolida os números</td><td>Leva para a Rayanne</td></tr>
+</table></div>
+</section>
+
+<section id="cronograma">
+<h2>Cronograma até a estrutura ficar pronta</h2>
+<p class="lead">Novembro é para estruturar; a cobrança por resultado começa depois que monitoramento, painel e rotina estiverem rodando.</p>
+<div class="tw"><table>
+<tr><th>Quando</th><th>Entrega</th><th>Situação</th></tr>
+<tr><td>03/11</td><td>Critério de premium definido e primeiros números (esta aba)</td><td><span class="st verde">feito</span></td></tr>
+<tr><td>04/11</td><td>Criar o monitoramento (lista de premium automática e alertas da tabela acima)</td><td><span class="st amarelo">próximo</span></td></tr>
+<tr><td>05 a 07/11</td><td>Validar a lista e os limites dos alertas com a Rayanne; abrir as salas de dúvidas para não inscritos</td><td><span class="st cinza">a fazer</span></td></tr>
+<tr><td>10 a 14/11</td><td>Primeira reunião com as 16 premium (três perguntas fixas da proposta); cadastrar os KPIs pendentes e trocar a meta para 4,82</td><td><span class="st cinza">a fazer</span></td></tr>
+<tr><td>17 a 21/11</td><td>Conferência de cards em 7 dias rodando; pedido à Tecnologia do lembrete na tela Avaliações</td><td><span class="st cinza">a fazer</span></td></tr>
+<tr><td>24 a 28/11</td><td>Painel mensal por franquia automático; primeiro fechamento do mês para a Rayanne</td><td><span class="st cinza">a fazer</span></td></tr>
+<tr><td>Data a confirmar</td><td>Estrutura completa do PDA de avaliações (prazo que a Rayanne citou na reunião)</td><td><span class="st cinza">confirmar a data</span></td></tr>
+</table></div>
+<div class="box azul"><b>Se alguém cobrar resultado antes disso</b> (a Rayanne citou a Carol e a Iara): o processo e as ferramentas já existem, mas estavam soltos; neste mês a área está ligando as peças para ter onde trabalhar e entregar. A partir da estrutura pronta, a cobrança passa a ser pela meta de 4,82.</div>
+</section>
+
+<section id="validar">
+<h2>Para validar com a Rayanne</h2>
+<ul class="check">
+<li>Lista das 16 franquias premium, com reunião mensal para todas</li>
+<li>Se a operação própria da Seazone entra no PDA e com quem fica</li>
+<li>Se o Spot 215 (Silvia Regina Costa Silva) e o Rosa Sul Spot (Mariana de Godoy Umpierre, 9 imóveis ativos, ainda sem avaliação) contam como Spot da Seazone</li>
+<li>Prédios com "Spot" no nome que <b>não</b> contei: Barra Spot (Tiago dos Santos e Santos), Edifício Spot (Fábio Moreira Campos Monteiro), D/Spot Smart Living (Jane Terezinha de Souza de Jesus), Spot One (Camila Bresolin Pereira) e um imóvel do Austin 179 marcado como tipo Spot (Rael Michaelsen)</li>
+<li>Meta dos últimos 7 dias (hoje 4,75) e os limites dos alertas (30% de pedido, queda de 0,03, 7 dias para o card)</li>
+<li>Data final da estrutura completa</li>
+</ul>
+</section>
+
+</main>
+<footer>Seazone · Qualidade de Operação · números de 03/11/2026 (Sapron, Nekt e kpi-system)</footer>
+</body>
+</html>
