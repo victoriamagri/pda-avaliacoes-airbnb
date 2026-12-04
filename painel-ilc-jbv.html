@@ -1,0 +1,285 @@
+<title>Resorts ILC e JBV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single reading column, KPI strip, two-column charts, full-width action table */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --fg:#14232b; --muted:#5a6b74; --line:#dde4e8;
+  --accent:#0f6f7c; --accent-soft:#d8eef0;
+  --bad:#c2410c; --bad-soft:#fde8dc; --warn:#a16207; --warn-soft:#fbf0cf; --ok:#15803d;
+  --jbv:#0f6f7c; --ilc:#7c5cbf; --onbar:#ffffff;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f171b; --surface:#16222a; --fg:#e6eef1; --muted:#97a8b0; --line:#2a3a43;
+  --accent:#4fc3cf; --accent-soft:#163a40; --bad:#fb923c; --bad-soft:#3b2116; --warn:#facc15; --warn-soft:#3a3214; --ok:#4ade80;
+  --jbv:#4fc3cf; --ilc:#b39ae8; --onbar:#0f171b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b; --surface:#16222a; --fg:#e6eef1; --muted:#97a8b0; --line:#2a3a43;
+  --accent:#4fc3cf; --accent-soft:#163a40; --bad:#fb923c; --bad-soft:#3b2116; --warn:#facc15; --warn-soft:#3a3214; --ok:#4ade80;
+  --jbv:#4fc3cf; --ilc:#b39ae8; --onbar:#0f171b; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:28px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:1.9rem}
+h2{font-size:1.3rem}
+h3{font-size:1rem}
+p{margin:0}
+.eyebrow{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{max-width:68ch;color:var(--muted)}
+.lead strong{color:var(--fg)}
+.alert{background:var(--bad-soft);border-left:4px solid var(--bad);padding:14px 16px;border-radius:6px;max-width:80ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;display:grid;gap:4px;align-content:start}
+.kpi .v{font-family:var(--display);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .v.bad{color:var(--bad)}
+.kpi .s{font-size:.85rem;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:grid;gap:14px;min-width:0}
+.legend{display:flex;gap:16px;font-size:.8rem;color:var(--muted);flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+/* quarterly bars: scale 4.00 to 5.00 */
+.qchart{display:grid;gap:12px}
+.qrow{display:grid;grid-template-columns:64px 1fr;gap:10px;align-items:center}
+.qrow .lbl{font-size:.8rem;color:var(--muted)}
+.track{position:relative;display:grid;gap:4px}
+.bar{height:20px;border-radius:3px;display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:.78rem;font-weight:600;color:var(--onbar);font-variant-numeric:tabular-nums;min-width:40px}
+.bar.jbv{background:var(--jbv)} .bar.ilc{background:var(--ilc)}
+.floor{position:absolute;top:-6px;bottom:-6px;left:80%;border-left:2px dashed var(--bad)}
+.axis{display:grid;grid-template-columns:64px 1fr;gap:10px;font-size:.72rem;color:var(--muted)}
+.axis div:last-child{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+/* horizontal theme bars */
+.hb{display:grid;gap:8px}
+.hbr{display:grid;grid-template-columns:minmax(120px,190px) 1fr 34px;gap:8px;align-items:center;font-size:.85rem}
+.hbr .t{height:14px;background:var(--line);border-radius:3px;overflow:hidden}
+.hbr .t i{display:block;height:100%;background:var(--accent)}
+.hbr.ilc .t i{background:var(--ilc)}
+.hbr b{font-variant-numeric:tabular-nums;text-align:right}
+.note{font-size:.82rem;color:var(--muted)}
+/* maintenance counters */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.m{border:1px solid var(--line);border-radius:8px;padding:12px;display:grid;gap:2px}
+.m .v{font-family:var(--display);font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.m .s{font-size:.8rem;color:var(--muted)}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:860px;font-size:.86rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);background:var(--bg);position:sticky;top:0}
+tr.grp td{background:var(--accent-soft);font-family:var(--display);font-weight:700;font-size:.9rem}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.72rem;font-weight:600;white-space:nowrap}
+.p-urg{background:var(--bad-soft);color:var(--bad)}
+.p-alta{background:var(--warn-soft);color:var(--warn)}
+.p-est{background:var(--accent-soft);color:var(--accent)}
+.late{color:var(--bad);font-weight:600}
+.date{font-weight:600;white-space:nowrap}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem}
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tl{border-top:3px solid var(--accent);padding-top:8px;display:grid;gap:2px}
+.tl .d{font-family:var(--display);font-weight:700}
+.tl .s{font-size:.84rem;color:var(--muted)}
+footer{font-size:.78rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:10px">
+    <span class="eyebrow">Qualidade de Operação · reunião de 04/12/2026</span>
+    <h1>Il Campanário e Jurerê Beach Village</h1>
+    <p class="lead">Os dois resorts estão abaixo do piso de <strong>4,80</strong> no Airbnb, e a meta do PDA é <strong>4,82</strong>. Eles puxam a nota da Seazone para baixo. Faltam <strong>27 dias</strong> para fechar o trimestre (31/12), e até lá saem <strong>418 hóspedes</strong> dos dois resorts.</p>
+  </header>
+
+  <div class="alert"><strong>O ponto da reunião:</strong> o Jurerê Beach Village perdeu 0,46 ponto desde o 2º trimestre e o Il Campanário não chega a 4,80 há três trimestres. No Sapron há 184 manutenções abertas nos dois resorts, todas vencidas, e nenhuma das 17 avulsas tem uma linha de resposta. As ações urgentes dos resorts estavam no plano para 05 a 07/11 e não aconteceram.</div>
+
+  <section class="kpis" aria-label="Indicadores principais">
+    <div class="kpi"><span class="eyebrow">JBV · Airbnb 4º tri</span><span class="v bad">4,37</span><span class="s">157 avaliações · era 4,83 no 2º tri</span></div>
+    <div class="kpi"><span class="eyebrow">ILC · Airbnb 4º tri</span><span class="v bad">4,68</span><span class="s">66 avaliações · abaixo de 4,80 há 3 tri</span></div>
+    <div class="kpi"><span class="eyebrow">Manutenções abertas</span><span class="v bad">184</span><span class="s">17 avulsas + 167 recorrentes · ILC 111 · JBV 73 · 100% vencidas</span></div>
+    <div class="kpi"><span class="eyebrow">Pedido de avaliação no 4º tri</span><span class="v bad">0</span><span class="s">nenhum pedido em todo o trimestre · 453 check-outs só em novembro</span></div>
+  </section>
+
+  <section class="panel">
+    <h2>Quanto os dois resorts pesam na nota da Seazone</h2>
+    <div class="mgrid">
+      <div class="m"><span class="v">1,8%</span><span class="s">das avaliações do Airbnb no trimestre (223 de 12.617)</span></div>
+      <div class="m"><span class="v" style="color:var(--bad)">5,2%</span><span class="s">das notas até 3 da rede (33 de 630). Só o JBV tem 27</span></div>
+      <div class="m"><span class="v" style="color:var(--bad)">14%</span><span class="s">de tudo o que falta para a rede chegar a 4,82 vem desses dois resorts</span></div>
+      <div class="m"><span class="v">4,77 → 4,78</span><span class="s">nota geral do trimestre hoje e sem os dois resorts</span></div>
+    </div>
+    <p class="note">A rede está em 4,77 no trimestre e precisa de cerca de 577 pontos para chegar a 4,82. ILC e JBV respondem por 80 deles (JBV 71, ILC 9), com menos de 2% das avaliações. Com o mesmo número de avaliações, cada nota baixa nos resorts pesa tanto quanto em qualquer outro imóvel, e eles têm três vezes mais notas baixas que a média.</p>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Nota Airbnb por trimestre</h2>
+      <div class="legend"><span><i class="dot" style="background:var(--jbv)"></i>Jurerê Beach Village</span><span><i class="dot" style="background:var(--ilc)"></i>Il Campanário</span><span><i class="dot" style="background:var(--bad)"></i>piso 4,80</span></div>
+      <div class="qchart">
+        <div class="qrow"><span class="lbl">2º tri</span><div class="track"><div class="floor"></div><div class="bar jbv" style="width:83%">4,83</div><div class="bar ilc" style="width:70%">4,70</div></div></div>
+        <div class="qrow"><span class="lbl">3º tri</span><div class="track"><div class="floor"></div><div class="bar jbv" style="width:57%">4,57</div><div class="bar ilc" style="width:71%">4,71</div></div></div>
+        <div class="qrow"><span class="lbl">4º tri</span><div class="track"><div class="floor"></div><div class="bar jbv" style="width:37%">4,37</div><div class="bar ilc" style="width:68%">4,68</div></div></div>
+        <div class="axis"><div></div><div><span>4,0</span><span>4,5</span><span>5,0</span></div></div>
+      </div>
+      <p class="note">4º tri de 01/10 a 04/12, pela data da avaliação. Para fechar o trimestre em 4,82, o JBV precisaria de cerca de 393 notas 5 seguidas e o ILC de 51. No JBV isso não acontece enquanto a obra durar.</p>
+    </div>
+
+    <div class="panel">
+      <h2>Nota Airbnb por mês</h2>
+      <div class="legend"><span><i class="dot" style="background:var(--jbv)"></i>JBV</span><span><i class="dot" style="background:var(--ilc)"></i>ILC</span><span>escala 4,0 a 5,0</span></div>
+      <div class="qchart">
+        <div class="qrow"><span class="lbl">outubro</span><div class="track"><div class="floor"></div><div class="bar jbv" style="width:24%">4,24</div><div class="bar ilc" style="width:65%">4,65</div></div></div>
+        <div class="qrow"><span class="lbl">novembro</span><div class="track"><div class="floor"></div><div class="bar jbv" style="width:53%">4,53</div><div class="bar ilc" style="width:74%">4,74</div></div></div>
+        <div class="axis"><div></div><div><span>4,0</span><span>4,5</span><span>5,0</span></div></div>
+      </div>
+      <p class="note">Outubro: JBV 87 avaliações, ILC 46. Novembro: JBV 70, ILC 19. Em dezembro só há 1 avaliação até agora (ILC, nota 5). Os dois melhoraram em novembro, mas continuam abaixo do piso.</p>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Subnotas do 4º tri</h2>
+      <div class="legend"><span><i class="dot" style="background:var(--jbv)"></i>JBV</span><span><i class="dot" style="background:var(--ilc)"></i>ILC</span><span>escala 4,0 a 5,0</span></div>
+      <div class="hb">
+        <div class="hbr"><span>Custo-benefício</span><span class="t"><i style="width:31%"></i></span><b>4,31</b></div>
+        <div class="hbr ilc"><span></span><span class="t"><i style="width:62%"></i></span><b>4,62</b></div>
+        <div class="hbr"><span>Comunicação</span><span class="t"><i style="width:56%"></i></span><b>4,56</b></div>
+        <div class="hbr ilc"><span></span><span class="t"><i style="width:70%"></i></span><b>4,70</b></div>
+        <div class="hbr"><span>Check-in</span><span class="t"><i style="width:71%"></i></span><b>4,71</b></div>
+        <div class="hbr ilc"><span></span><span class="t"><i style="width:79%"></i></span><b>4,79</b></div>
+        <div class="hbr"><span>Limpeza</span><span class="t"><i style="width:80%"></i></span><b>4,80</b></div>
+        <div class="hbr ilc"><span></span><span class="t"><i style="width:77%"></i></span><b>4,77</b></div>
+        <div class="hbr"><span>Localização</span><span class="t"><i style="width:89%"></i></span><b>4,89</b></div>
+        <div class="hbr ilc"><span></span><span class="t"><i style="width:95%"></i></span><b>4,95</b></div>
+      </div>
+      <p class="note">Custo-benefício é a pior subnota nos dois: o hóspede paga por um resort e encontra obra e unidade mal conservada. No JBV, comunicação vem logo atrás, porque o hóspede diz que não foi avisado.</p>
+    </div>
+    <div class="panel">
+      <h2>Notas baixas e Booking</h2>
+      <div class="mgrid">
+        <div class="m"><span class="v" style="color:var(--bad)">27</span><span class="s">notas até 3 no JBV no 4º tri, em 18 imóveis</span></div>
+        <div class="m"><span class="v" style="color:var(--warn)">6</span><span class="s">notas até 3 no ILC no 4º tri, em 6 imóveis</span></div>
+        <div class="m"><span class="v" style="color:var(--bad)">3,55</span><span class="s">JBV no Booking (20 avaliações desde 01/10)</span></div>
+        <div class="m"><span class="v" style="color:var(--warn)">4,13</span><span class="s">ILC no Booking (93 avaliações desde 01/10)</span></div>
+      </div>
+      <p class="note">ILC com nota até 3: ILC2305, ILC2505, ILC3113, ILC4415, ILC4506 e ILC4508. Booking com a nota convertida para a escala de 5, pela data de check-out.</p>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>JBV: do que o hóspede reclama</h2>
+      <p class="note">55 comentários com nota até 4 no Airbnb, check-outs de 26/09 a 28/11</p>
+      <div class="hb">
+        <div class="hbr"><span>Obra / lazer fechado</span><span class="t"><i style="width:75%"></i></span><b>41</b></div>
+        <div class="hbr"><span>Não foi avisado / anúncio</span><span class="t"><i style="width:47%"></i></span><b>26</b></div>
+        <div class="hbr"><span>Barulho da obra</span><span class="t"><i style="width:13%"></i></span><b>7</b></div>
+        <div class="hbr"><span>Itens quebrados</span><span class="t"><i style="width:11%"></i></span><b>6</b></div>
+        <div class="hbr"><span>Cama, colchão, sofá-cama</span><span class="t"><i style="width:11%"></i></span><b>6</b></div>
+        <div class="hbr"><span>Espera no check-in</span><span class="t"><i style="width:5%"></i></span><b>3</b></div>
+        <div class="hbr"><span>Falta de luz / elevador</span><span class="t"><i style="width:4%"></i></span><b>2</b></div>
+      </div>
+      <p class="note">"Escolhi o imóvel pela piscina, sauna e jacuzzi [...] sem aviso prévio" (JBV106, 19/11). "Reservei por ter jacuzzi e piscina e estavam em reforma, sem aviso prévio" (JBV214, 27/11). As queixas de não ter sido avisado continuam em novembro: o anúncio ainda não foi corrigido.</p>
+    </div>
+    <div class="panel">
+      <h2>ILC: do que o hóspede reclama</h2>
+      <p class="note">13 comentários com nota até 4 no Airbnb, check-outs de 26/09 a 20/11</p>
+      <div class="hb">
+        <div class="hbr ilc"><span>Mofo e cheiro ruim</span><span class="t"><i style="width:38%"></i></span><b>5</b></div>
+        <div class="hbr ilc"><span>Banheiro e chuveiro</span><span class="t"><i style="width:38%"></i></span><b>5</b></div>
+        <div class="hbr ilc"><span>Obra (piscina, restaurante)</span><span class="t"><i style="width:31%"></i></span><b>4</b></div>
+        <div class="hbr ilc"><span>Unidade sem manutenção</span><span class="t"><i style="width:23%"></i></span><b>3</b></div>
+        <div class="hbr ilc"><span>Espera no check-in</span><span class="t"><i style="width:15%"></i></span><b>2</b></div>
+        <div class="hbr ilc"><span>Barata</span><span class="t"><i style="width:8%"></i></span><b>1</b></div>
+      </div>
+      <p class="note">"O teto do quarto estava mofado. Uma das portas de vidro [...] estava quebrada" (ILC4506). "Aguardei duas horas na recepção [...] o chuveiro estava com defeito" (ILC3113, 17/11). O problema está na unidade; a obra só piora.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>O que o PDA de avaliações já tinha previsto para os resorts</h2>
+    <div class="hb" style="gap:10px">
+      <p><b>Ações urgentes para 05 a 07/11, ainda pendentes:</b> anúncio do JBV e ar-condicionado parado no ILC. Em 30/11 seguiam sem dono.</p>
+      <p><b>Fila de anúncios:</b> no relatório de outubro foi o maior erro da Seazone. A alteração da piscina do JBV foi pedida em 30/09 e ficou travada em revisão.</p>
+      <p><b>Monitoramento:</b> nos resorts, toda nota até 4 gera alerta diário e vai para o topo da triagem. Card de manutenção parado há mais de 7 dias é cobrado toda segunda.</p>
+      <p><b>Pedido de avaliação:</b> a régua do PDA é 30% dos check-outs. A IAM Consultoria passou a pedir em novembro e o mês dela foi a 4,77. Os resorts seguem em 0%.</p>
+      <p><b>Meta:</b> 4,82 com piso de 4,80. Para o ILC, voltar a 4,80 até o fim do trimestre. Para o JBV, nenhum mês abaixo de 4,24 enquanto a obra durar, e 4,80 no trimestre seguinte ao fim dela.</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Manutenções no Sapron hoje (04/12)</h2>
+    <div class="mgrid">
+      <div class="m"><span class="v" style="color:var(--bad)">5</span><span class="s">urgentes abertas, vencidas há 10 a 30 dias</span></div>
+      <div class="m"><span class="v" style="color:var(--warn)">12</span><span class="s">não urgentes, vencidas há 14 a 44 dias</span></div>
+      <div class="m"><span class="v">0</span><span class="s">comentários nos 17 cards</span></div>
+      <div class="m"><span class="v" style="color:var(--warn)">83</span><span class="s">higienizações de ar vencidas desde 22/10 (ILC 50, JBV 33)</span></div>
+      <div class="m"><span class="v" style="color:var(--warn)">84</span><span class="s">trocas de travesseiro vencidas desde 26/11 (ILC 50, JBV 34)</span></div>
+    </div>
+    <p class="note">10 dos 12 não urgentes são pendências da vistoria de imóvel ativo de 03 a 11/11 (chuveiro vazando, box, TV, armário, itens faltantes).</p>
+  </section>
+
+  <section style="display:grid;gap:12px">
+    <h2>O que precisa ser resolvido e até quando</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Prioridade</th><th>Imóvel / card</th><th>Problema</th><th>Como resolver</th><th>Atraso hoje</th><th>Prazo</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="6">Manutenções urgentes abertas</td></tr>
+          <tr><td><span class="pill p-urg">Urgente</span></td><td><b>ILC2307</b><br><span class="code">#8530</span></td><td>Ar-condicionado parado em toda a torre; hóspede recebeu estorno de 25%</td><td>Confirmar com o resort se a torre voltou. Se voltou, concluir o card com evidência; se não, data de retorno e bloqueio/aviso nas reservas afetadas</td><td class="num late">30 dias</td><td class="date">seg 07/12</td></tr>
+          <tr><td><span class="pill p-urg">Urgente</span></td><td><b>ILC2215</b><br><span class="code">#11068</span></td><td>Ar do quarto não refrigera; o resort tentou e não resolveu</td><td>Técnico externo, não a manutenção do resort. Não liberar check-in sem ar funcionando</td><td class="num late">10 dias</td><td class="date">seg 07/12</td></tr>
+          <tr><td><span class="pill p-urg">Urgente</span></td><td><b>ILC3503</b><br><span class="code">#10697</span></td><td>Imóvel sujo, cheiro de mofo, sofá e poltronas rasgados e manchados no check-in</td><td>Limpeza pesada e tratamento do mofo; orçamento de reforma ou troca do estofado ao proprietário</td><td class="num late">23 dias</td><td class="date">seg 07/12</td></tr>
+          <tr><td><span class="pill p-urg">Urgente</span></td><td><b>JBV232</b><br><span class="code">#11052</span></td><td>Ar-condicionado do quarto não funciona (só o da sala)</td><td>Conserto ou troca, com foto do aparelho funcionando no card</td><td class="num late">10 dias</td><td class="date">seg 07/12</td></tr>
+          <tr><td><span class="pill p-urg">Urgente</span></td><td><b>JBV155</b><br><span class="code">#10557</span></td><td>Porta do box sem trava, com risco de quebrar; torneira do banheiro sem água</td><td>Risco ao hóspede: corrigir antes do próximo check-in</td><td class="num late">28 dias</td><td class="date">seg 07/12</td></tr>
+
+          <tr class="grp"><td colspan="6">Pendências de vistoria e não urgentes</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC3109</b> <span class="code">#10551</span></td><td>Torneira, hidromassagem, ducha higiênica e TV da suíte</td><td rowspan="6">Executar os itens do relatório da vistoria de 03 a 11/11 e anexar foto de cada item corrigido no card. O que depender do proprietário vai com orçamento</td><td class="num late">22 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC3111</b> <span class="code">#10552</span></td><td>Porta e vaso do banheiro, sofá, colchão e cortina</td><td class="num late">22 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC3401</b> <span class="code">#10604</span></td><td>Armário da pia, janela, TV, quadro de luz e itens faltantes</td><td class="num late">18 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC3412</b> <span class="code">#10553</span></td><td>Chuveiro vazando, armário emperrado, TV e itens faltantes</td><td class="num late">22 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC3505</b> <span class="code">#10802</span></td><td>Banheiro com vazamentos e vidro trincado, cofre solto, lâmpadas e itens faltantes</td><td class="num late">14 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC4115</b> <span class="code">#10554</span></td><td>Chuveiro vazando, box, armário inchado e porta emperrada</td><td class="num late">22 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>JBV106</b> <span class="code">#10555</span></td><td>Chuveiro vazando, geladeira e utensílios faltantes</td><td rowspan="4">Mesmo tratamento: corrigir, repor e anexar foto no card</td><td class="num late">22 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>JBV152</b> <span class="code">#10556</span></td><td>TV, ar-condicionado, depurador, armários e luminária</td><td class="num late">22 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>JBV173</b> <span class="code">#10558</span></td><td>Lixeira sem tampa e utensílios faltantes</td><td class="num late">22 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>JBV334</b> <span class="code">#10559</span></td><td>Vazamento na torneira e na ducha, geladeira e vaso</td><td class="num late">22 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC4202</b> <span class="code">#8040</span></td><td>Vidro da janela quebrado (vistoria de check-out)</td><td>Instalar vidro temperado; cobrança do dano segue pelo fluxo de danos</td><td class="num late">44 dias</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC2307</b> <span class="code">#8321</span></td><td>Geladeira sem puxador; modelo fora do padrão do hotel, sem peça</td><td>Comprar puxador compatível ou propor troca da geladeira ao proprietário</td><td class="num late">35 dias</td><td class="date">sex 11/12</td></tr>
+
+          <tr class="grp"><td colspan="6">Manutenções recorrentes</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC 50 · JBV 33</b></td><td>Higienização de ar-condicionado vencida desde 22/10; nenhuma concluída no Sapron</td><td>Dizer se foi feita e não registrada ou se não foi feita. Cronograma por torre até 09/12</td><td class="num late">43 dias</td><td class="date">concluir até 18/12</td></tr>
+          <tr><td><span class="pill p-alta">Alta</span></td><td><b>ILC 50 · JBV 34</b></td><td>Troca de travesseiros vencida desde 26/11</td><td>Trocar e marcar como concluída com foto</td><td class="num late">8 dias</td><td class="date">sex 18/12</td></tr>
+
+          <tr class="grp"><td colspan="6">Jurerê Beach Village: obra e expectativa</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Anúncio</b></td><td>Anúncio e filtros ainda mostram piscina, jacuzzi, sauna, academia e restaurante</td><td>Tirar as comodidades fechadas e as fotos de capa da piscina; no topo da descrição, o que está fechado e até quando</td><td class="num late">travado desde 30/09</td><td class="date">ter 08/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Resort</b></td><td>Hóspedes leram que a obra acabaria antes da estadia</td><td>Data oficial de fim da obra e horário dos trabalhos, por escrito, do resort</td><td class="num">—</td><td class="date">qua 09/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Reservas</b></td><td>Hóspede chega sem saber da obra</td><td>Mensagem antes do check-in a toda reserva até o fim da obra: áreas fechadas, horário de barulho, opção de remarcar</td><td class="num">—</td><td class="date">a partir de seg 07/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Venda</b></td><td>Quem fica de frente para a obra "só via pedreiros"</td><td>Priorizar na venda as unidades longe da obra; rever preço durante a obra com Precificação</td><td class="num">—</td><td class="date">qua 09/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Todas as unidades</b></td><td>Itens quebrados (ar, fogão, micro-ondas, lava-louças, descarga, internet) não viram card</td><td>Vistoria de todas as unidades, um card por item</td><td class="num">—</td><td class="date">sex 18/12</td></tr>
+
+          <tr class="grp"><td colspan="6">Il Campanário: conservação</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>6 unidades → 55</b></td><td>Mofo e cheiro ruim (5 de 13 comentários)</td><td>Mutirão de banheiro, teto e ralos, começando por ILC2305, ILC2505, ILC3113, ILC4415, ILC4506 e ILC4508</td><td class="num">—</td><td class="date">6 até 11/12 · 55 até 18/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Banheiros</b></td><td>Chuveiro antigo, com defeito ou cheiro de óleo (5 de 13)</td><td>Plano de troca de chuveiros e metais por unidade, com orçamento para os proprietários</td><td class="num">—</td><td class="date">sex 18/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Anúncio</b></td><td>Hóspedes escolheram pela piscina coberta, que está em obra</td><td>Avisar no anúncio e na mensagem antes do check-in: piscina interna aquecida e restaurante em obra</td><td class="num">—</td><td class="date">ter 08/12</td></tr>
+
+          <tr class="grp"><td colspan="6">Nos dois resorts</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Recepção</b></td><td>Espera no check-in, quarto não liberado, recepção não acha a reserva</td><td>Lista diária de chegadas enviada à recepção e um contato direto da Seazone para quarto não liberado</td><td class="num">—</td><td class="date">sex 11/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Sapron</b></td><td>17 cards sem resposta; queixas de hóspede não viram card</td><td>Responder todo card em até 48 h e abrir card para toda queixa de equipamento</td><td class="num">—</td><td class="date">a partir de seg 07/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Avaliações</b></td><td>0 pedidos de avaliação no trimestre inteiro (453 check-outs só em novembro)</td><td>Pedir avaliação no Sapron para toda estadia sem queixa. Régua do PDA: 30% dos check-outs</td><td class="num">—</td><td class="date">a partir de seg 07/12</td></tr>
+          <tr><td><span class="pill p-est">Estrutural</span></td><td><b>Avaliações</b></td><td>Negativas sem resposta pública</td><td>Responder as negativas explicando a obra e o prazo, para o próximo hóspede ler antes de reservar</td><td class="num">—</td><td class="date">sex 11/12</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Acompanhamento</h2>
+    <div class="timeline">
+      <div class="tl"><span class="d">seg 07/12</span><span class="s">5 urgentes resolvidas; mensagem pré-check-in e pedido de avaliação ligados</span></div>
+      <div class="tl"><span class="d">ter 08/12</span><span class="s">Anúncios do JBV e do ILC corrigidos</span></div>
+      <div class="tl"><span class="d">sex 11/12</span><span class="s">12 pendências de vistoria fechadas; 6 unidades do ILC tratadas; checkpoint</span></div>
+      <div class="tl"><span class="d">sex 18/12</span><span class="s">Recorrentes em dia; mutirão do ILC e vistoria do JBV concluídos; checkpoint</span></div>
+      <div class="tl"><span class="d">qui 31/12</span><span class="s">Fecha o trimestre. Meta: ILC em 4,80; JBV sem mês abaixo de 4,24</span></div>
+    </div>
+  </section>
+
+  <footer>Fontes: Nekt (reviews_airbnb_ajustada, mesma base dos KPIs 549 e 550, 4º tri de 01/10 a 04/12 pela data da avaliação; comentários e Booking em reviews_comentarios) e Sapron (manutenções, reservas e pedidos de avaliação, sem bloqueios), consultados em 04/12/2026. Atraso contado a partir do prazo do card. Plano do PDA: páginas Proposta operacional, Premium e Franquia Seazone.</footer>
+</div>

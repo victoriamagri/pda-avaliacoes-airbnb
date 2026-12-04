@@ -1,0 +1,164 @@
+<title>Pauta ILC e JBV</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one narrow column, agenda blocks in time order, checkboxes for live use */
+:root{
+  --bg:#f5f7f8; --surface:#ffffff; --fg:#14232b; --muted:#5a6b74; --line:#dde4e8;
+  --accent:#0f6f7c; --accent-soft:#d8eef0; --bad:#c2410c; --bad-soft:#fde8dc;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f171b; --surface:#16222a; --fg:#e6eef1; --muted:#97a8b0; --line:#2a3a43;
+  --accent:#4fc3cf; --accent-soft:#163a40; --bad:#fb923c; --bad-soft:#3b2116; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f171b; --surface:#16222a; --fg:#e6eef1; --muted:#97a8b0; --line:#2a3a43;
+  --accent:#4fc3cf; --accent-soft:#163a40; --bad:#fb923c; --bad-soft:#3b2116; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:760px;margin:0 auto;display:grid;gap:22px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.25;text-wrap:balance}
+h1{font-size:1.7rem} h2{font-size:1.1rem}
+p{margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.block{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:10px}
+.head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.time{font-family:var(--display);font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
+.say{background:var(--accent-soft);border-radius:6px;padding:10px 12px;font-style:italic}
+.goal{background:var(--bad-soft);border-radius:6px;padding:10px 12px}
+ul.chk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.chk li{display:grid;grid-template-columns:22px 1fr;gap:6px;align-items:start}
+ul.chk input{margin-top:5px;width:16px;height:16px;accent-color:var(--accent)}
+ul.plain{margin:0;padding-left:20px;display:grid;gap:4px}
+b.d{white-space:nowrap}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:.85em}
+label{cursor:pointer}
+input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+footer{font-size:.8rem;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header style="display:grid;gap:8px">
+    <span class="eyebrow">Sexta, 04/12/2026 · 17h · com o gestor regional do ILC e do JBV</span>
+    <h1>Pauta: resorts ILC e JBV</h1>
+    <p class="muted">Abra o painel na tela compartilhada. Esta página é só para você conduzir.</p>
+  </header>
+
+  <div class="goal"><b>Sair da reunião com:</b> um dono e uma data para cada linha da tabela do painel, o compromisso de resposta nos cards do Sapron em 48 h e dois checkpoints marcados (11/12 e 18/12).</div>
+
+  <section class="block">
+    <div class="head"><h2>1. Abertura e objetivo</h2><span class="time">17h00 · 3 min</span></div>
+    <p class="say">"Os dois resorts estão abaixo de 4,80 e hoje são os empreendimentos que mais puxam a nota da Seazone no Airbnb para baixo. Quero sair daqui com cada problema com dono e data, porque o trimestre fecha em 27 dias."</p>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>2. Os números e o impacto</h2><span class="time">17h03 · 6 min</span></div>
+    <ul class="plain">
+      <li><b>JBV 4,37</b> no 4º tri (157 avaliações). Era 4,83 no 2º tri: caiu 0,46 desde a obra. Outubro 4,24, novembro 4,53.</li>
+      <li><b>ILC 4,68</b> (66 avaliações). Abaixo de 4,80 há três trimestres. Outubro 4,65, novembro 4,74.</li>
+      <li><b>Impacto:</b> os dois resorts têm 1,8% das avaliações da Seazone no Airbnb, mas 5,2% das notas até 3 (33 de 630, sendo 27 do JBV). Respondem por 14% de tudo o que falta para a rede chegar a 4,82. Sem eles, a nota geral do tri iria de 4,77 para 4,78.</li>
+      <li>Meta do PDA: <b>4,82, com piso de 4,80</b>. Para fechar o tri em 4,82 o JBV precisaria de cerca de 393 notas 5 seguidas. Não acontece; a meta realista do JBV é parar a queda.</li>
+      <li>Custo-benefício é a pior subnota nos dois (JBV 4,31, ILC 4,62). No JBV, comunicação vem logo atrás (4,56): o hóspede diz que não foi avisado.</li>
+      <li>Booking também está ruim: JBV 3,55 (20 avaliações), ILC 4,13 (93).</li>
+      <li><b>Nenhum pedido de avaliação no trimestre inteiro</b>, com 453 check-outs só em novembro. A régua do PDA é 30%. A IAM passou a pedir e o mês dela foi a 4,77.</li>
+      <li>Até 31/12 saem <b>418 hóspedes</b> (ILC 243, JBV 175), 112 deles do Airbnb. Ainda dá tempo de mudar o trimestre.</li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>3. Manutenções abertas no Sapron</h2><span class="time">17h08 · 12 min</span></div>
+    <p class="say">"São 184 cards abertos, todos vencidos: 167 recorrentes e 17 avulsos, e nenhum dos avulsos tem uma linha de resposta. Preciso saber o que já foi feito e não foi registrado, e o que não foi feito."</p>
+    <p><b>Urgentes, prazo seg 07/12:</b></p>
+    <ul class="chk">
+      <li><input type="checkbox" id="u1"><label for="u1"><b>ILC2307</b> <span class="code">#8530</span>: ar parado na torre inteira, vencido há 30 dias, estorno de 25% já dado. A torre voltou? Se sim, concluir com evidência.</label></li>
+      <li><input type="checkbox" id="u2"><label for="u2"><b>ILC2215</b> <span class="code">#11068</span>: ar não refrigera, o resort tentou e não resolveu. Chamar técnico externo?</label></li>
+      <li><input type="checkbox" id="u3"><label for="u3"><b>ILC3503</b> <span class="code">#10697</span>: sujo, mofo, sofá e poltronas rasgados no check-in. Quem fala com o proprietário sobre o estofado?</label></li>
+      <li><input type="checkbox" id="u4"><label for="u4"><b>JBV232</b> <span class="code">#11052</span>: ar do quarto não funciona.</label></li>
+      <li><input type="checkbox" id="u5"><label for="u5"><b>JBV155</b> <span class="code">#10557</span>: box sem trava e torneira sem água. Risco ao hóspede, vencido há 28 dias.</label></li>
+    </ul>
+    <p><b>Vistoria e não urgentes, prazo sex 11/12:</b> ILC3109, ILC3111, ILC3401, ILC3412, ILC3505, ILC4115, JBV106, JBV152, JBV173, JBV334 (pendências da vistoria de 03 a 11/11), ILC4202 vidro da janela (44 dias) e ILC2307 puxador da geladeira (35 dias).</p>
+    <ul class="chk">
+      <li><input type="checkbox" id="v1"><label for="v1">Ele assume os 12 até 11/12, com foto de cada item no card</label></li>
+    </ul>
+    <p><b>Recorrentes:</b></p>
+    <ul class="chk">
+      <li><input type="checkbox" id="r1"><label for="r1">83 higienizações de ar vencidas desde 22/10 (ILC 50, JBV 33). Foram feitas e não registradas, ou não foram feitas? Cronograma até 09/12, tudo até 18/12</label></li>
+      <li><input type="checkbox" id="r2"><label for="r2">84 trocas de travesseiro vencidas desde 26/11. Até 18/12</label></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>4. Jurerê Beach Village: obra e expectativa</h2><span class="time">17h20 · 10 min</span></div>
+    <p class="say">"No JBV o apartamento não é o maior problema. O hóspede chega e encontra uma obra que o anúncio não contou: 41 de 55 comentários negativos falam da obra e 26 dizem que não foram avisados. Isso continua em novembro."</p>
+    <ul class="chk">
+      <li><input type="checkbox" id="j1"><label for="j1">Data oficial de fim da obra e horário dos trabalhos, por escrito, do resort: <b class="d">qua 09/12</b></label></li>
+      <li><input type="checkbox" id="j2"><label for="j2">Anúncio sem piscina, jacuzzi, sauna, academia e restaurante, inclusive nos filtros e na foto de capa: <b class="d">ter 08/12</b>. Pedido travado desde 30/09; no relatório de outubro foi o maior erro da Seazone. Quem destrava a fila de Anúncios?</label></li>
+      <li><input type="checkbox" id="j3"><label for="j3">Mensagem antes do check-in a toda reserva, com áreas fechadas, horário de barulho e opção de remarcar: <b class="d">a partir de 07/12</b></label></li>
+      <li><input type="checkbox" id="j4"><label for="j4">Priorizar na venda as unidades longe da obra e rever o preço com Precificação: <b class="d">qua 09/12</b>. Quem decide o preço?</label></li>
+      <li><input type="checkbox" id="j5"><label for="j5">Vistoria de todas as unidades (ar, fogão, micro-ondas, lava-louças, descarga, internet, camas), um card por item: <b class="d">sex 18/12</b></label></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>5. Il Campanário: conservação das unidades</h2><span class="time">17h30 · 8 min</span></div>
+    <p class="say">"No ILC o hóspede reclama da unidade: mofo, cheiro e chuveiro (5 de 13 comentários cada). A obra só piora. Quem volta ao resort elogia a localização e a equipe."</p>
+    <ul class="chk">
+      <li><input type="checkbox" id="i1"><label for="i1">Mutirão de mofo e cheiro (banheiro, teto, ralos): as 6 com nota até 3 (ILC2305, ILC2505, ILC3113, ILC4415, ILC4506, ILC4508) <b class="d">até 11/12</b>, as 55 <b class="d">até 18/12</b></label></li>
+      <li><input type="checkbox" id="i2"><label for="i2">Plano de troca de chuveiros e metais por unidade, com orçamento aos proprietários: <b class="d">sex 18/12</b></label></li>
+      <li><input type="checkbox" id="i3"><label for="i3">Aviso no anúncio e na mensagem: piscina interna aquecida e restaurante em obra: <b class="d">ter 08/12</b></label></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>6. Rotina nos dois resorts</h2><span class="time">17h38 · 5 min</span></div>
+    <ul class="chk">
+      <li><input type="checkbox" id="g1"><label for="g1">Resposta em todo card do Sapron em até 48 h, e card aberto para toda queixa de equipamento</label></li>
+      <li><input type="checkbox" id="g2"><label for="g2">Lista diária de chegadas para a recepção e um contato direto da Seazone para quarto não liberado: <b class="d">sex 11/12</b></label></li>
+      <li><input type="checkbox" id="g3"><label for="g3">Pedido de avaliação no Sapron para estadia sem queixa: <b class="d">a partir de 07/12</b></label></li>
+      <li><input type="checkbox" id="g4"><label for="g4">Nenhum check-in liberado com problema conhecido (ar parado, vazamento): bloquear ou realocar antes</label></li>
+      <li><input type="checkbox" id="g5"><label for="g5">Resposta pública às avaliações negativas, explicando a obra e o prazo: <b class="d">sex 11/12</b></label></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>7. Perguntas que precisam de resposta</h2><span class="time">durante a reunião</span></div>
+    <ul class="chk">
+      <li><input type="checkbox" id="q1"><label for="q1">Por que nenhum dos 17 cards tem resposta? Quem da equipe dele recebe os cards?</label></li>
+      <li><input type="checkbox" id="q2"><label for="q2">A manutenção é feita pelo resort ou por equipe da Seazone? Quem cobra o resort?</label></li>
+      <li><input type="checkbox" id="q3"><label for="q3">Qual a previsão real do fim das obras nos dois resorts?</label></li>
+      <li><input type="checkbox" id="q5"><label for="q5">As ações urgentes estavam previstas para 05 a 07/11 (anúncio do JBV, ar parado no ILC). O que travou?</label></li>
+      <li><input type="checkbox" id="q4"><label for="q4">O que ele precisa de nós para cumprir os prazos (orçamento, aprovação do proprietário, fila de Anúncios)?</label></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <div class="head"><h2>8. Fechamento</h2><span class="time">17h43 · 2 min</span></div>
+    <ul class="chk">
+      <li><input type="checkbox" id="f1"><label for="f1">Repassar as datas acordadas e quem faz cada uma</label></li>
+      <li><input type="checkbox" id="f2"><label for="f2">Marcar checkpoints: <b class="d">sex 11/12</b> e <b class="d">sex 18/12</b></label></li>
+      <li><input type="checkbox" id="f3"><label for="f3">Combinar que mando o painel e o resumo por escrito hoje</label></li>
+      <li><input type="checkbox" id="f4"><label for="f4">Meta até 31/12: ILC em 4,80; JBV sem mês abaixo de 4,24 e de volta a 4,80 no trimestre seguinte ao fim da obra</label></li>
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Anotações</h2>
+    <textarea id="notas" rows="8" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--fg)" placeholder="Datas que ele aceitou, o que mudou, quem faz cada item"></textarea>
+  </section>
+
+  <footer>Sapron e Nekt consultados em 04/12/2026; notas do 4º tri de 01/10 a 04/12, pela data da avaliação. IAM Consultoria fora desta pauta.</footer>
+</div>
+<script>
+(function(){
+  var KEY='pauta-ilc-jbv';
+  var s={};
+  try{ s=JSON.parse(localStorage.getItem(KEY)||'{}') }catch(e){}
+  document.querySelectorAll('input[type=checkbox],textarea').forEach(function(el){
+    if(s[el.id]!==undefined){ if(el.type==='checkbox') el.checked=s[el.id]; else el.value=s[el.id]; }
+    el.addEventListener(el.type==='checkbox'?'change':'input',function(){
+      s[el.id]= el.type==='checkbox'?el.checked:el.value;
+      try{ localStorage.setItem(KEY,JSON.stringify(s)) }catch(e){}
+    });
+  });
+})();
+</script>
