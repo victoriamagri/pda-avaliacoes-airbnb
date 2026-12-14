@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teste pedido de avaliação</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f5f7f8;--surface:#fff;--fg:#14232b;--muted:#5a6b74;--line:#dde4e8;--accent:#0f6f7c;--accent-soft:#d8eef0;--ok:#15803d;--ok-soft:#dcfce7;--warn:#b45309;--warn-soft:#fef3c7;--display:"Space Grotesk",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f171b;--surface:#16222a;--fg:#e6eef1;--muted:#97a8b0;--line:#2a3a43;--accent:#4fc3cf;--accent-soft:#163a40;--ok:#4ade80;--ok-soft:#123222;--warn:#fbbf24;--warn-soft:#3a2c10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f171b;--surface:#16222a;--fg:#e6eef1;--muted:#97a8b0;--line:#2a3a43;--accent:#4fc3cf;--accent-soft:#163a40;--ok:#4ade80;--ok-soft:#123222;--warn:#fbbf24;--warn-soft:#3a2c10;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 var(--body);padding:28px 16px 48px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;gap:22px}
+h1,h2{font-family:var(--display);margin:0;line-height:1.25} h1{font-size:1.75rem} h2{font-size:1.1rem}
+p{margin:0} .muted{color:var(--muted)} .small{font-size:.82rem}
+.eyebrow{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.live{display:flex;gap:14px;align-items:flex-start;background:var(--ok-soft);border:1px solid var(--ok);border-radius:10px;padding:14px 18px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ok);margin-top:6px;box-shadow:0 0 0 0 var(--ok);animation:p 2s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 10px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.live b{color:var(--ok)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.big{font-family:var(--display);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:12px}
+.note{background:var(--warn-soft);border-radius:6px;padding:10px 12px;font-size:.88rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-weight:600;color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);padding:8px 8px}
+td{border-bottom:1px solid var(--line);padding:9px 8px;vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-block;background:var(--accent-soft);border-radius:4px;padding:1px 6px;margin:2px 3px 2px 0;font-size:.78rem;white-space:nowrap}
+.tag{display:inline-block;background:var(--ok-soft);color:var(--ok);border-radius:4px;padding:0 5px;font-size:.7rem;font-weight:600;margin-left:4px;white-space:nowrap}
+ul{margin:0;padding-left:20px} footer{font-size:.8rem;color:var(--muted)}
+</style>
+<div class="wrap">
+<header style="display:grid;gap:6px">
+  <span class="eyebrow">Fase de teste · ILC e JBV · atualizado em 14/12/2026</span>
+  <h1>Pedido de avaliação automático aos hóspedes</h1>
+  <p class="muted">Os 20 imóveis com melhor desempenho de ILC e JBV, escolhidos na semana passada para testar o envio automático do pedido de avaliação.</p>
+</header>
+
+<div class="live" role="status"><span class="dot" aria-hidden="true"></span>
+<div><p><b>O bot está ativo e funcionando para os 20 imóveis.</b> Ligado em produção na sexta, 11/12, às 17h55.</p>
+<p class="small" style="margin-top:4px">Envia por WhatsApp, pelo número oficial de Atendimento ao Hóspede, no dia seguinte ao check-out, entre 10h e 20h. Uma vez por reserva, sem lembrete. Não envia quando a reserva tem reclamação ou chamado aberto e respeita o grupo de controle do teste A/B. Cada pedido fica registrado no Sapron com origem "automático".</p></div></div>
+
+<section class="tiles">
+  <div class="tile"><span class="eyebrow">Imóveis no teste</span><span class="big">20</span><span class="muted small">10 ILC · 10 JBV</span></div>
+  <div class="tile"><span class="eyebrow">Pedidos enviados</span><span class="big">4</span><span class="muted small">confirmados no 1º ciclo (11/12). Mais 25 check-outs de 11 a 13/12 já entraram nos ciclos seguintes (veja a nota).</span></div>
+  <div class="tile"><span class="eyebrow">Check-outs previstos até 31/12</span><span class="big">54</span><span class="muted small">de 14 a 31/12 · Airbnb 21 · Booking 20 · outros 13</span></div>
+  <div class="tile"><span class="eyebrow">Avaliações desde 01/10</span><span class="big">93</span><span class="muted small">nota média 4,59 · Airbnb 70 · Booking 20 · outros 3</span></div>
+</section>
+
+<section class="card">
+  <h2>Pedidos enviados até hoje</h2>
+  <ul>
+    <li><b>11/12 (sexta), 1º ciclo:</b> 4 pedidos, para ILC3111, ILC3415, JBV276 e ILC4115. Uma reserva ficou sem envio por ter reclamação ou chamado aberto, como combinado.</li>
+    <li><b>12 a 14/12:</b> entraram na fila 25 check-outs dos 20 imóveis (7 em 11/12, 8 em 12/12 e 10 em 13/12). O ciclo de hoje, dos check-outs de 13/12, ainda roda até as 20h.</li>
+  </ul>
+  <p class="note">O total exato desde 12/12 sai do histórico do Sapron, que está fora do ar para consulta desde 09/12. Os 25 check-outs são o teto: o número real é menor, porque o bot pula reservas com reclamação ou chamado aberto e as do grupo de controle.</p>
+</section>
+
+<section class="card">
+  <h2>Os 20 imóveis</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Imóvel</th><th>Resort</th><th class="n">Avaliações desde 01/10</th><th class="n">Nota média</th><th>Por canal</th><th class="n">Check-outs até 31/12</th><th>Datas previstas</th></tr></thead>
+    <tbody>
+<tr><td><b>ILC1306</b></td><td>ILC</td><td class="n">4</td><td class="n">5,00</td><td class="muted small">Airbnb 3, Booking 1</td><td class="n">2</td><td><span class="chip">18/12 · Airbnb</span> <span class="chip">21/12 · Airbnb</span></td></tr>
+<tr><td><b>ILC2108</b></td><td>ILC</td><td class="n">8</td><td class="n">4,94</td><td class="muted small">Airbnb 5, Booking 3</td><td class="n">4</td><td><span class="chip">18/12 · Airbnb</span> <span class="chip">19/12 · Airbnb</span> <span class="chip">22/12 · Expedia</span> <span class="chip">26/12 · Airbnb</span></td></tr>
+<tr><td><b>ILC2414</b></td><td>ILC</td><td class="n">2</td><td class="n">4,50</td><td class="muted small">Airbnb 2</td><td class="n">2</td><td><span class="chip">17/12 · Booking</span> <span class="chip">27/12 · Booking</span></td></tr>
+<tr><td><b>ILC3111</b> <span class=tag>pedido 11/12</span></td><td>ILC</td><td class="n">5</td><td class="n">4,80</td><td class="muted small">Airbnb 3, Booking 2</td><td class="n">2</td><td><span class="chip">17/12 · Airbnb</span> <span class="chip">23/12 · Booking</span></td></tr>
+<tr><td><b>ILC3209</b></td><td>ILC</td><td class="n">2</td><td class="n">5,00</td><td class="muted small">Airbnb 1, Booking 1</td><td class="n">1</td><td><span class="chip">20/12 · Airbnb</span></td></tr>
+<tr><td><b>ILC3308</b></td><td>ILC</td><td class="n">5</td><td class="n">4,60</td><td class="muted small">Booking 2, Airbnb 2, Expedia 1</td><td class="n">2</td><td><span class="chip">20/12 · Booking</span> <span class="chip">29/12 · Direta</span></td></tr>
+<tr><td><b>ILC3312</b></td><td>ILC</td><td class="n">2</td><td class="n">4,50</td><td class="muted small">Booking 1, Airbnb 1</td><td class="n">6</td><td><span class="chip">15/12 · Direta</span> <span class="chip">16/12 · Direta</span> <span class="chip">17/12 · Expedia</span> <span class="chip">22/12 · Booking</span> <span class="chip">28/12 · Booking</span> <span class="chip">29/12 · Booking</span></td></tr>
+<tr><td><b>ILC3415</b> <span class=tag>pedido 11/12</span></td><td>ILC</td><td class="n">4</td><td class="n">4,75</td><td class="muted small">Airbnb 2, Booking 2</td><td class="n">3</td><td><span class="chip">16/12 · Expedia</span> <span class="chip">20/12 · Booking</span> <span class="chip">27/12 · Booking</span></td></tr>
+<tr><td><b>ILC4115</b> <span class=tag>pedido 11/12</span></td><td>ILC</td><td class="n">1</td><td class="n">5,00</td><td class="muted small">Expedia 1</td><td class="n">2</td><td><span class="chip">16/12 · Booking</span> <span class="chip">21/12 · Booking</span></td></tr>
+<tr><td><b>ILC4404</b></td><td>ILC</td><td class="n">5</td><td class="n">4,40</td><td class="muted small">Booking 4, Airbnb 1</td><td class="n">2</td><td><span class="chip">20/12 · Direta</span> <span class="chip">23/12 · Booking</span></td></tr>
+<tr><td><b>JBV108</b></td><td>JBV</td><td class="n">6</td><td class="n">4,17</td><td class="muted small">Airbnb 6</td><td class="n">3</td><td><span class="chip">17/12 · Airbnb</span> <span class="chip">19/12 · Airbnb</span> <span class="chip">23/12 · Airbnb</span></td></tr>
+<tr><td><b>JBV115</b></td><td>JBV</td><td class="n">4</td><td class="n">4,62</td><td class="muted small">Airbnb 3, Booking 1</td><td class="n">1</td><td><span class="chip">14/12 · Booking</span></td></tr>
+<tr><td><b>JBV141</b></td><td>JBV</td><td class="n">4</td><td class="n">5,00</td><td class="muted small">Airbnb 4</td><td class="n">2</td><td><span class="chip">20/12 · Decolar</span> <span class="chip">27/12 · Airbnb</span></td></tr>
+<tr><td><b>JBV152</b></td><td>JBV</td><td class="n">4</td><td class="n">5,00</td><td class="muted small">Airbnb 3, Site 1</td><td class="n">2</td><td><span class="chip">18/12 · Direta</span> <span class="chip">23/12 · Airbnb</span></td></tr>
+<tr><td><b>JBV179</b></td><td>JBV</td><td class="n">5</td><td class="n">4,10</td><td class="muted small">Airbnb 4, Booking 1</td><td class="n">3</td><td><span class="chip">17/12 · Airbnb</span> <span class="chip">20/12 · Booking</span> <span class="chip">27/12 · Direta</span></td></tr>
+<tr><td><b>JBV232</b></td><td>JBV</td><td class="n">14</td><td class="n">4,64</td><td class="muted small">Airbnb 12, Booking 2</td><td class="n">3</td><td><span class="chip">18/12 · Airbnb</span> <span class="chip">23/12 · Airbnb</span> <span class="chip">28/12 · Airbnb</span></td></tr>
+<tr><td><b>JBV252</b></td><td>JBV</td><td class="n">4</td><td class="n">4,00</td><td class="muted small">Airbnb 4</td><td class="n">3</td><td><span class="chip">17/12 · Decolar</span> <span class="chip">20/12 · Booking</span> <span class="chip">27/12 · Booking</span></td></tr>
+<tr><td><b>JBV276</b> <span class=tag>pedido 11/12</span></td><td>JBV</td><td class="n">2</td><td class="n">4,50</td><td class="muted small">Airbnb 2</td><td class="n">4</td><td><span class="chip">16/12 · Booking</span> <span class="chip">17/12 · Airbnb</span> <span class="chip">20/12 · Airbnb</span> <span class="chip">27/12 · Direta</span></td></tr>
+<tr><td><b>JBV344</b></td><td>JBV</td><td class="n">5</td><td class="n">4,80</td><td class="muted small">Airbnb 5</td><td class="n">4</td><td><span class="chip">14/12 · Booking</span> <span class="chip">15/12 · Airbnb</span> <span class="chip">18/12 · Booking</span> <span class="chip">23/12 · Airbnb</span></td></tr>
+<tr><td><b>JBV462</b></td><td>JBV</td><td class="n">7</td><td class="n">4,00</td><td class="muted small">Airbnb 7</td><td class="n">3</td><td><span class="chip">16/12 · Decolar</span> <span class="chip">27/12 · Airbnb</span> <span class="chip">29/12 · Booking</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<footer>
+  <p><b>Fontes:</b> lista dos 20 imóveis enviada em 11/12. Check-outs: Stays, reservas confirmadas com saída de 14/12 a 31/12, sem pré-reserva, consultado em 14/12. Avaliações: Nekt (reviews_comentarios), todos os canais, check-out a partir de 01/10/2026. Pedidos do 1º ciclo: confirmação do time do bot em 11/12.</p>
+</footer>
+</div>
